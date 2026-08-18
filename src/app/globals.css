@@ -1,26 +1,564 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ==========================================================================
+   ARB-ZONE design tokens
+   Palette is sampled directly from the logo: a silver/white mark, a cyan
+   node (#95F0F2), on near-black. Amber is a sparing signal colour only.
+   Flat fills + hairlines throughout — no decorative colour gradients.
+   ========================================================================== */
+
+@theme {
+  --color-ink: #07080a;
+  --color-panel: #0b0d11;
+  --color-panel-2: #101319;
+  --color-line: #14171d;
+  --color-line-2: #1d222c;
+
+  /* Four text levels, each lifted a step so copy sits clearly off the ground
+     rather than sinking into it. */
+  --color-fg: #f4f7fb;
+  --color-silver: #d2d8e0;
+  --color-muted: #9ca5b3;
+  --color-faint: #7d8695;
+
+  --color-cyan: #00e5ff;
+  --color-cyan-2: #00bcd4;
+  --color-cyan-3: #26c6da;
+  --color-amber: #ffa726;
+  
+  /* Vibrant accent colors - bright and eye-catching */
+  --color-purple: #d291ff;
+  --color-purple-2: #b968ff;
+  --color-purple-3: #9c4dff;
+  --color-green: #00ffa3;
+  --color-green-2: #00e676;
+  --color-green-3: #1de9b6;
+  --color-magenta: #ff4dd2;
+  --color-magenta-2: #f50097;
+  --color-magenta-3: #e040fb;
+  --color-blue: #448aff;
+  --color-blue-2: #2979ff;
+  --color-blue-3: #00b0ff;
+  --color-pink: #ff6ec7;
+  --color-yellow: #ffd600;
+  --color-orange: #ff5722;
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  /* Both faces load as variable fonts, so these in-between weights are real.
+     Redefining Tailwind's own scale means `font-normal` and `font-medium` move
+     with the design instead of fighting the base rules below. */
+  --font-weight-normal: 475;
+  --font-weight-medium: 620;
+
+  --text-hero: clamp(2.65rem, 7.2vw, 6.25rem);
+  --text-h1: clamp(2.25rem, 5.2vw, 4.25rem);
+  --text-h2: clamp(1.75rem, 3.4vw, 3rem);
+  --text-h3: clamp(1.3rem, 1.9vw, 1.75rem);
+  --text-lead: clamp(1.02rem, 1.35vw, 1.25rem);
+
+  /* Softened corners. Small controls stay tight; panels get a real curve. */
+  --radius-xs: 3px; /* checkbox marks */
+  --radius-sm: 6px; /* chips, tags, pills */
+  --radius-md: 9px; /* buttons, inputs, selectable tiles */
+  --radius-lg: 14px; /* panels, cards, hairline grid shells */
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ==========================================================================
+   Base
+   ========================================================================== */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-fg);
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-normal);
+    font-feature-settings: "ss01", "ss03";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: var(--font-weight-medium);
+    letter-spacing: -0.028em;
+    line-height: 1.03;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-cyan);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-cyan);
+    outline-offset: 3px;
+  }
+
+  /* Inputs never get the browser's light-mode autofill wash. */
+  input:-webkit-autofill,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-text-fill-color: var(--color-fg);
+    -webkit-box-shadow: 0 0 0 1000px var(--color-panel-2) inset;
+    caret-color: var(--color-fg);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-ink);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e232b;
+    border: 2px solid var(--color-ink);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-cyan-3);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ==========================================================================
+   Structure utilities
+   ========================================================================== */
+
+/* Page gutter — one source of truth so every section lines up. */
+@utility shell {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+  @media (width >= 80rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Faint engineering graph paper. Static — the motion lives in the canvas. */
+@utility blueprint {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-line) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-line) 45%, transparent) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+@utility dotfield {
+  background-image: radial-gradient(circle at center, #1b2028 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* ==========================================================================
+   Blueprint panel + corner ticks
+   ========================================================================== */
+
+@layer components {
+/* Vibrant text colors for accent elements */
+  .text-gradient-cyan-purple {
+    color: var(--color-cyan);
+  }
+
+  .text-gradient-green-cyan {
+    color: var(--color-green);
+  }
+
+  .text-gradient-magenta-amber {
+    color: var(--color-magenta);
+  }
+
+  .text-gradient-rainbow {
+    color: var(--color-cyan);
+  }
+
+  .text-gradient-blue-green {
+    color: var(--color-blue);
+  }
+  
+  /* Colorful background gradients */
+  .bg-gradient-vibrant {
+    background: linear-gradient(135deg, 
+      rgba(0, 229, 255, 0.08) 0%, 
+      rgba(210, 145, 255, 0.08) 50%, 
+      rgba(255, 77, 210, 0.08) 100%);
+  }
+  
+  .bg-gradient-glow {
+    background: radial-gradient(circle at 30% 20%, 
+      rgba(0, 229, 255, 0.15) 0%, 
+      rgba(210, 145, 255, 0.12) 35%, 
+      transparent 70%);
+  }
+  
+/* Solid border - no gradient */
+  .border-gradient-animated {
+    position: relative;
+    border: 2px solid var(--color-cyan);
+    background-clip: padding-box;
+  }
+
+  .border-gradient-animated::before {
+    content: none;
+  }
+
+  @keyframes gradient-rotate {
+    /* removed */
+  }
+  
+  /* Multi-color glow effect */
+  .glow-multi {
+    box-shadow:
+      0 0 20px -5px rgba(0, 229, 255, 0.6),
+      0 0 40px -10px rgba(210, 145, 255, 0.4),
+      0 0 60px -15px rgba(255, 77, 210, 0.3);
+  }
+  
+  /* Pulsing color dots */
+  .dot-cyan { background: var(--color-cyan); }
+  .dot-purple { background: var(--color-purple); }
+  .dot-green { background: var(--color-green); }
+  .dot-magenta { background: var(--color-magenta); }
+  .dot-blue { background: var(--color-blue); }
+  .dot-amber { background: var(--color-amber); }
+
+  .panel {
+    position: relative;
+    background-color: var(--color-panel);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+  }
+
+  /* Corner ticks — the blueprint motif, tracing the panel's curve so the accent
+     follows the corner instead of cutting across it.
+     Positioned just inside the border rather than over it, so they survive on
+     panels that also set `overflow-hidden` to clip their own background. */
+  .ticked::before,
+  .ticked::after {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    pointer-events: none;
+    transition: border-color 0.4s var(--ease-out-expo);
+  }
+  .ticked::before {
+    top: 0;
+    left: 0;
+    border-top: 1px solid var(--color-line-2);
+    border-left: 1px solid var(--color-line-2);
+    border-top-left-radius: calc(var(--radius-lg) - 1px);
+  }
+  .ticked::after {
+    right: 0;
+    bottom: 0;
+    border-right: 1px solid var(--color-line-2);
+    border-bottom: 1px solid var(--color-line-2);
+    border-bottom-right-radius: calc(var(--radius-lg) - 1px);
+  }
+  .group:hover .ticked::before,
+  .group:hover .ticked::after,
+  .ticked:hover::before,
+  .ticked:hover::after {
+    border-color: var(--color-cyan);
+    filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.8)) 
+            drop-shadow(0 0 12px rgba(210, 145, 255, 0.4));
+  }
+
+  /* Mono eyebrow: `// LABEL` */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-faint);
+  }
+
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    color: var(--color-cyan-2);
+  }
+
+  /* Vibrant multi-color glow for nodes */
+  .node-glow {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--color-cyan) 50%, transparent),
+      0 0 20px -2px var(--color-cyan),
+      0 0 30px -5px var(--color-purple);
+  }
+
+  /* Masked line-by-line reveal: children slide out from under a clip edge. */
+  .clip-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+  }
+
+  /* Long-form copy: legal pages and anywhere else prose runs unaided. */
+  .prose-legal {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+  .prose-legal h2 {
+    margin-top: 3.5rem;
+    margin-bottom: 1.25rem;
+    color: var(--color-fg);
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+  }
+  .prose-legal h2:first-child {
+    margin-top: 0;
+  }
+  .prose-legal h3 {
+    margin-top: 2.25rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-silver);
+    font-size: 1.02rem;
+  }
+  .prose-legal p,
+  .prose-legal ul,
+  .prose-legal ol {
+    margin-bottom: 1.15rem;
+    max-width: 68ch;
+  }
+  .prose-legal ul,
+  .prose-legal ol {
+    padding-left: 1.35rem;
+  }
+  .prose-legal ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  .prose-legal ul > li {
+    position: relative;
+    padding-left: 1.35rem;
+    margin-bottom: 0.6rem;
+  }
+  .prose-legal ul > li::before {
+    content: "";
+    position: absolute;
+    top: 0.82em;
+    left: 0;
+    width: 0.6rem;
+    height: 1px;
+    background-color: var(--color-cyan-3);
+  }
+  .prose-legal ol {
+    list-style: decimal;
+  }
+  .prose-legal ol > li {
+    margin-bottom: 0.6rem;
+    padding-left: 0.35rem;
+  }
+  .prose-legal ol > li::marker {
+    color: var(--color-faint);
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+  }
+  .prose-legal strong {
+    color: var(--color-silver);
+    font-weight: 500;
+  }
+  .prose-legal a {
+    color: var(--color-cyan);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--color-cyan) 40%, transparent);
+    text-underline-offset: 3px;
+  }
+  .prose-legal a:hover {
+    text-decoration-color: var(--color-cyan);
+  }
+  .prose-legal hr {
+    margin-block: 2.75rem;
+    border: 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .link-underline {
+    position: relative;
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease-out-expo);
+  }
+  .link-underline:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* ==========================================================================
+   Keyframes — background texture and small always-on details
+   ========================================================================== */
+
+@keyframes az-caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* One hairline crossing the full viewport, then a long pause before the next. */
+@keyframes az-sweep {
+  0% {
+    transform: translateY(-2vh);
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+  }
+  72%,
+  100% {
+    transform: translateY(102vh);
+    opacity: 0;
+  }
+}
+
+@keyframes az-pulse-node {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes az-pulse-rainbow {
+  0%, 100% {
+    box-shadow: 0 0 10px var(--color-cyan), 0 0 20px var(--color-cyan);
+    opacity: 0.8;
+  }
+  16% {
+    box-shadow: 0 0 10px var(--color-purple), 0 0 20px var(--color-purple);
+    opacity: 1;
+  }
+  33% {
+    box-shadow: 0 0 10px var(--color-magenta), 0 0 20px var(--color-magenta);
+    opacity: 0.9;
+  }
+  50% {
+    box-shadow: 0 0 10px var(--color-amber), 0 0 20px var(--color-amber);
+    opacity: 1;
+  }
+  66% {
+    box-shadow: 0 0 10px var(--color-green), 0 0 20px var(--color-green);
+    opacity: 0.9;
+  }
+  83% {
+    box-shadow: 0 0 10px var(--color-blue), 0 0 20px var(--color-blue);
+    opacity: 1;
+  }
+}
+
+@keyframes az-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes az-drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(0, -8px);
+  }
+}
+
+@layer components {
+  .caret {
+    display: inline-block;
+    width: 0.55em;
+    height: 1.05em;
+    margin-left: 0.14em;
+    background-color: var(--color-cyan);
+    vertical-align: -0.16em;
+    animation: az-caret 1.1s steps(1) infinite;
+  }
+
+  .node-pulse {
+    animation: az-pulse-node 3.4s ease-in-out infinite;
+  }
+  
+  .pulse-rainbow {
+    animation: az-pulse-rainbow 6s ease-in-out infinite;
+  }
+
+  .drift {
+    animation: az-drift 7s ease-in-out infinite;
+  }
+
+  .marquee-track {
+    animation: az-marquee 42s linear infinite;
+  }
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+}
+
+/* Anything purely decorative stops when the visitor asks for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .caret,
+  .node-pulse,
+  .drift,
+  .marquee-track {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }
