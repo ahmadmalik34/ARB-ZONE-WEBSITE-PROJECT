@@ -12,7 +12,7 @@ import {
   projectStages,
   referralSources,
   timelines,
-} from "@/content/estimation";
+} from "@/content/project-brief";
 import { services } from "@/content/services";
 import { contact } from "@/lib/site";
 
@@ -60,7 +60,7 @@ export function EstimateForm() {
     const payload = new FormData(event.currentTarget);
 
     try {
-      const response = await fetch("/api/estimate", { method: "POST", body: payload });
+      const response = await fetch("/api/brief", { method: "POST", body: payload });
       const data = (await response.json()) as Result & { errors?: Record<string, string> };
 
       if (!response.ok || !data.ok) {
@@ -114,16 +114,16 @@ export function EstimateForm() {
   }
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="relative flex flex-col gap-12">
+    <form ref={formRef} onSubmit={onSubmit} noValidate className="relative mx-auto flex max-w-3xl flex-col gap-5">
       <Honeypot />
 
       {/* 01 — Contact */}
       <FormSection
         index="01"
         title="Who we are talking to"
-        hint="So the reply reaches the right person. We do not add anyone to a mailing list."
+        hint="So the reply reaches the right person."
       >
-        <div className="grid gap-6 sm:grid-cols-2">
+        <div className="grid gap-2.5 sm:grid-cols-2">
           <Field label="Your name" htmlFor="name" required error={errors.name}>
             <TextInput
               id="name"
@@ -152,7 +152,7 @@ export function EstimateForm() {
           </Field>
 
           <Field label="Your role" htmlFor="role" error={errors.role}>
-            <TextInput id="role" name="role" placeholder="CTO, Head of Ops, Founder…" />
+            <TextInput id="role" name="role" placeholder="CTO, Founder…" />
           </Field>
 
           <Field label="Company" htmlFor="company" required error={errors.company}>
@@ -169,21 +169,6 @@ export function EstimateForm() {
           <Field label="Website" htmlFor="website" error={errors.website}>
             <TextInput id="website" name="website" placeholder="company.com" />
           </Field>
-
-          <Field label="Company size" htmlFor="companySize">
-            <Select id="companySize" name="companySize" defaultValue="">
-              <option value="">Select…</option>
-              {companySizes.map((size) => (
-                <option key={size} value={size}>
-                  {size}
-                </option>
-              ))}
-            </Select>
-          </Field>
-
-          <Field label="Country / time zone" htmlFor="location">
-            <TextInput id="location" name="location" placeholder="United States, ET" />
-          </Field>
         </div>
       </FormSection>
 
@@ -191,15 +176,15 @@ export function EstimateForm() {
       <FormSection
         index="02"
         title="What you need built"
-        hint="Describe the problem rather than the solution. If we think a different approach fits better, we will say so."
+        hint="Describe the problem rather than the solution."
       >
         <Field
           label="Services required"
           required
           error={errors.services}
-          hint="Select everything that might apply — we will narrow it with you."
+          hint="Select everything that applies."
         >
-          <div className="grid gap-2.5 sm:grid-cols-2">
+          <div className="grid gap-2 sm:grid-cols-2">
             {services.map((service) => (
               <CheckTile
                 key={service.slug}
@@ -212,8 +197,8 @@ export function EstimateForm() {
           </div>
         </Field>
 
-        <div className="grid gap-6 sm:grid-cols-2">
-          <Field label="Working project name" htmlFor="projectName">
+        <div className="grid gap-2.5 sm:grid-cols-2">
+          <Field label="Project name" htmlFor="projectName">
             <TextInput id="projectName" name="projectName" placeholder="Internal name is fine" />
           </Field>
 
@@ -230,41 +215,27 @@ export function EstimateForm() {
         </div>
 
         <Field
-          label="What are you building, and who uses it?"
+          label="What are you building?"
           htmlFor="description"
           required
           error={errors.description}
-          hint="A paragraph is plenty: what breaks today, who it affects, and what good would look like."
         >
           <TextArea
             id="description"
             name="description"
-            rows={7}
+            rows={5}
             required
             aria-invalid={Boolean(errors.description)}
-            placeholder="Our operations team tracks 400 shipments a week across three spreadsheets and a legacy access database. We need one system that…"
+            placeholder="What breaks today, who it affects, and what good would look like..."
           />
         </Field>
 
         <Field label="Target platforms">
-          <div className="grid gap-2.5 sm:grid-cols-2">
+          <div className="grid gap-2 sm:grid-cols-2">
             {PLATFORMS.map((platform) => (
               <CheckTile key={platform} name="platforms" value={platform} label={platform} />
             ))}
           </div>
-        </Field>
-
-        <Field
-          label="Systems it has to talk to"
-          htmlFor="integrations"
-          hint="ERPs, CRMs, payment providers, warehouse hardware, anything internal."
-        >
-          <TextArea
-            id="integrations"
-            name="integrations"
-            rows={3}
-            placeholder="NetSuite, Stripe, an in-house SQL Server database, Zebra label printers…"
-          />
         </Field>
       </FormSection>
 
@@ -272,9 +243,9 @@ export function EstimateForm() {
       <FormSection
         index="03"
         title="Budget and timing"
-        hint="A band is enough. It tells us what shape of solution to propose — not how much to charge."
+        hint="A band is enough."
       >
-        <div className="grid gap-6 sm:grid-cols-2">
+        <div className="grid gap-2.5 sm:grid-cols-2">
           <Field label="Budget band" htmlFor="budget" required error={errors.budget}>
             <Select
               id="budget"
@@ -312,7 +283,7 @@ export function EstimateForm() {
           <Field
             label="Immovable deadline"
             htmlFor="deadline"
-            hint="And what happens if it slips — audits, contracts, a trade show."
+            hint="And what happens if it slips"
           >
             <TextInput id="deadline" name="deadline" placeholder="1 March — regulatory filing" />
           </Field>
@@ -330,10 +301,10 @@ export function EstimateForm() {
         </div>
 
         <Field
-          label="Compliance or data residency requirements"
-          hint="Tick anything in play. It changes architecture, so it changes the estimate."
+          label="Compliance requirements"
+          hint="Tick anything in play."
         >
-          <div className="grid gap-2.5 sm:grid-cols-3">
+          <div className="grid gap-2 sm:grid-cols-3">
             {COMPLIANCE.map((item) => (
               <CheckTile key={item} name="compliance" value={item} label={item} />
             ))}
@@ -345,10 +316,9 @@ export function EstimateForm() {
       <FormSection
         index="04"
         title="How to reach you"
-        hint="So we can follow up at a time that works for you."
       >
-        <div className="grid gap-6 sm:grid-cols-2">
-          <Field label="Preferred contact method" htmlFor="contactPreference">
+        <div className="grid gap-2.5 sm:grid-cols-2">
+          <Field label="Preferred contact" htmlFor="contactPreference">
             <Select id="contactPreference" name="contactPreference" defaultValue="Email">
               {contactPreferences.map((option) => (
                 <option key={option} value={option}>
@@ -358,7 +328,7 @@ export function EstimateForm() {
             </Select>
           </Field>
 
-          <Field label="Best time to reach you" htmlFor="callWindow">
+          <Field label="Best time to reach" htmlFor="callWindow">
             <TextInput id="callWindow" name="callWindow" placeholder="Weekday mornings, ET" />
           </Field>
 
@@ -374,18 +344,18 @@ export function EstimateForm() {
           </Field>
         </div>
 
-        <div className="grid gap-2.5">
+        <div className="grid gap-2">
           <CheckTile
             name="ndaRequired"
             value="on"
-            label="This is confidential — send an NDA before we discuss specifics"
+            label="This is confidential — send an NDA before we discuss"
             meta="We will sign yours, or send ours the same day"
           />
           <CheckTile
             name="consent"
             value="on"
             label="You may contact me about this enquiry"
-            meta="Required. No marketing, no list, no third parties."
+            meta="Required. No marketing, no list."
           />
         </div>
         {errors.consent && <p className="font-mono text-[0.7rem] text-amber">{errors.consent}</p>}

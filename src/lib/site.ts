@@ -17,7 +17,7 @@ export const site = {
 
 export const contact = {
   email: "hello@arb-zone.com",
-  phone: "+1 (201) 822-5965",
+  phone: "+1 (201) 564-0119",
   /** E.164, for tel: links. */
   phoneHref: "+12018225965",
   address: {
@@ -49,8 +49,8 @@ export type NavItem = {
 export const primaryNav: NavItem[] = [
   { label: "Services", href: "/services", hasPanel: true },
   { label: "Process", href: "/process" },
-  { label: "Estimation", href: "/estimation-main" },
-  { label: "Project Estimation", href: "/project-estimation" },
+  { label: "Project Brief", href: "/project-brief" },
+  { label: "Construction Estimation", href: "/construction-estimation" },
   { label: "About", href: "/about" },
 ];
 
@@ -67,8 +67,9 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
   {
     title: "Engage",
     links: [
-      { label: "Project estimation", href: "/estimation" },
-      { label: "Request a quote", href: "/estimation#brief" },
+      { label: "Submit project brief", href: "/project-brief" },
+      { label: "Request a quote", href: "/project-brief#brief" },
+      { label: "Construction estimation", href: "/construction-estimation" },
       { label: "Security assessment", href: "/services/cybersecurity" },
       { label: "Start a conversation", href: "/contact" },
     ],

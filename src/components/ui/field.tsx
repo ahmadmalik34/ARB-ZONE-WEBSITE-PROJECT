@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 /** Shared control surface: flat panel fill, hairline border, cyan on focus. */
 const control =
-  "w-full rounded-md border border-line bg-panel-2 px-4 py-3 font-display text-[0.9rem] text-fg " +
+  "w-full rounded-md border border-line bg-panel-2 px-3.5 py-2.5 font-display text-[0.88rem] text-fg " +
   "placeholder:text-faint transition-colors duration-300 " +
   "hover:border-line-2 focus:border-cyan focus:outline-none focus:ring-0 " +
   "aria-[invalid=true]:border-amber";
@@ -39,10 +39,10 @@ export function Field({
   const Caption = htmlFor ? "label" : "p";
 
   return (
-    <div className={cn("flex flex-col gap-2", className)}>
+    <div className={cn("flex flex-col gap-1.5", className)}>
       <Caption htmlFor={htmlFor} className="flex items-baseline gap-2.5">
         {index && <span className="font-mono text-[0.65rem] text-faint">{index}</span>}
-        <span className="font-mono text-[0.7rem] tracking-[0.16em] uppercase text-silver">
+        <span className="font-mono text-[0.68rem] tracking-[0.16em] uppercase text-silver">
           {label}
           {required && <span className="ml-1 text-cyan">*</span>}
           {!required && <span className="ml-2 text-faint normal-case tracking-normal">optional</span>}
@@ -52,9 +52,9 @@ export function Field({
       {children}
 
       {error ? (
-        <p className="font-mono text-[0.7rem] text-amber">{error}</p>
+        <p className="font-mono text-[0.68rem] text-amber">{error}</p>
       ) : hint ? (
-        <p className="text-[0.78rem] leading-relaxed text-faint">{hint}</p>
+        <p className="text-[0.75rem] leading-relaxed text-faint">{hint}</p>
       ) : null}
     </div>
   );
@@ -116,7 +116,7 @@ export function CheckTile({
       <label
         htmlFor={id}
         className={cn(
-          "flex cursor-pointer items-start gap-3 rounded-md border border-line bg-panel px-4 py-3.5",
+          "flex cursor-pointer items-start gap-2.5 rounded-md border border-line bg-panel px-3 py-2.5",
           "transition-colors duration-300 hover:border-line-2",
           "peer-checked:border-cyan/60 peer-checked:bg-cyan/[0.04]",
           "peer-focus-visible:border-cyan peer-focus-visible:outline-1 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cyan",
@@ -132,8 +132,8 @@ export function CheckTile({
           <span className="tile-fill block h-full w-full scale-0 rounded-[2px] bg-cyan transition-transform duration-300" />
         </span>
         <span className="min-w-0">
-          <span className="block text-[0.875rem] leading-snug text-fg">{label}</span>
-          {meta && <span className="mt-1 block font-mono text-[0.68rem] text-faint">{meta}</span>}
+          <span className="block text-[0.85rem] leading-snug text-fg">{label}</span>
+          {meta && <span className="mt-0.5 block font-mono text-[0.66rem] text-faint">{meta}</span>}
         </span>
       </label>
     </div>

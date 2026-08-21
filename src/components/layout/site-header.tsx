@@ -216,7 +216,7 @@ export function SiteHeader() {
                   Free, no obligation, answered by an engineer within one business day.
                 </p>
                 <ButtonLink
-                  href="/estimation"
+                  href="/project-brief"
                   variant="outline"
                   size="sm"
                   withArrow
@@ -250,86 +250,257 @@ export function SiteHeader() {
         )}
       </AnimatePresence>
 
-      {/* -- Mobile drawer -- */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-line bg-ink/98 backdrop-blur-xl lg:hidden"
-          >
-            <div className="shell flex min-h-full flex-col py-8">
-              <nav aria-label="Mobile" className="flex flex-col">
-                {[{ label: "Home", href: "/" }, ...primaryNav, { label: "Contact", href: "/contact" }].map(
-                  (item, i) => (
-                    <motion.div
-                      key={item.href}
-                      initial={reduceMotion ? undefined : { opacity: 0, y: 14 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.5, delay: 0.04 * i, ease: EASE_OUT_EXPO }}
-                    >
-                      <Link
-                        href={item.href}
-                        onClick={() => setMobileOpen(false)}
-                        className="flex items-baseline justify-between border-b border-line py-4"
-                      >
-                        <span
-                          className={cn(
-                            "text-2xl tracking-tight",
-                            isActive(item.href) && item.href !== "/" ? "text-cyan" : "text-fg",
-                          )}
-                        >
-                          {item.label}
-                        </span>
-                        <span className="font-mono text-[0.65rem] text-faint">
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
-                      </Link>
-                    </motion.div>
-                  ),
-                )}
-              </nav>
-
-              <motion.div
-                initial={reduceMotion ? undefined : { opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.4, delay: 0.22 }}
-                className="mt-8"
+      {/* -- Mobile drawer -- PROPERLY STYLED */}
+      {mobileOpen && (
+        <div 
+          style={{
+            position: 'fixed',
+            left: 0,
+            right: 0,
+            top: '64px',
+            bottom: 0,
+            zIndex: 99998,
+            backgroundColor: '#07080a',
+            overflowY: 'auto',
+            overflowX: 'hidden'
+          }}
+          className="lg:hidden"
+        >
+          <div style={{ 
+            padding: '24px 20px', 
+            minHeight: '100%',
+            borderTop: '2px solid #8fedef'
+          }}>
+            {/* Main Navigation Links */}
+            <nav style={{ marginBottom: '32px' }}>
+              <Link
+                href="/"
+                onClick={() => setMobileOpen(false)}
+                style={{
+                  display: 'flex',
+                  alignItems: 'baseline',
+                  justifyContent: 'space-between',
+                  padding: '16px 0',
+                  borderBottom: '1px solid #191d24',
+                  color: pathname === "/" ? '#8fedef' : '#e8e9ea',
+                  fontSize: '20px',
+                  fontWeight: '500',
+                  textDecoration: 'none'
+                }}
               >
-                <p className="eyebrow">Disciplines</p>
-                <div className="mt-4 grid gap-y-2.5">
-                  {services.map((service) => (
-                    <Link
-                      key={service.slug}
-                      href={`/services/${service.slug}`}
-                      onClick={() => setMobileOpen(false)}
-                      className="flex items-center gap-3 text-[0.9rem] text-muted"
-                    >
-                      <span className="font-mono text-[0.65rem] text-faint">{service.index}</span>
-                      {service.title}
-                    </Link>
-                  ))}
-                </div>
+                <span>Home</span>
+                <span style={{ fontFamily: 'monospace', fontSize: '11px', color: '#8fedef' }}>01</span>
+              </Link>
+              
+              <Link
+                href="/services"
+                onClick={() => setMobileOpen(false)}
+                style={{
+                  display: 'flex',
+                  alignItems: 'baseline',
+                  justifyContent: 'space-between',
+                  padding: '16px 0',
+                  borderBottom: '1px solid #191d24',
+                  color: pathname.startsWith("/services") ? '#8fedef' : '#e8e9ea',
+                  fontSize: '20px',
+                  fontWeight: '500',
+                  textDecoration: 'none'
+                }}
+              >
+                <span>Services</span>
+                <span style={{ fontFamily: 'monospace', fontSize: '11px', color: '#8fedef' }}>02</span>
+              </Link>
+              
+              <Link
+                href="/process"
+                onClick={() => setMobileOpen(false)}
+                style={{
+                  display: 'flex',
+                  alignItems: 'baseline',
+                  justifyContent: 'space-between',
+                  padding: '16px 0',
+                  borderBottom: '1px solid #191d24',
+                  color: pathname === "/process" ? '#8fedef' : '#e8e9ea',
+                  fontSize: '20px',
+                  fontWeight: '500',
+                  textDecoration: 'none'
+                }}
+              >
+                <span>Process</span>
+                <span style={{ fontFamily: 'monospace', fontSize: '11px', color: '#8fedef' }}>03</span>
+              </Link>
+              
+              <Link
+                href="/project-brief"
+                onClick={() => setMobileOpen(false)}
+                style={{
+                  display: 'flex',
+                  alignItems: 'baseline',
+                  justifyContent: 'space-between',
+                  padding: '16px 0',
+                  borderBottom: '1px solid #191d24',
+                  color: pathname === "/project-brief" ? '#8fedef' : '#e8e9ea',
+                  fontSize: '20px',
+                  fontWeight: '500',
+                  textDecoration: 'none'
+                }}
+              >
+                <span>Project Brief</span>
+                <span style={{ fontFamily: 'monospace', fontSize: '11px', color: '#8fedef' }}>04</span>
+              </Link>
+              
+              <Link
+                href="/construction-estimation"
+                onClick={() => setMobileOpen(false)}
+                style={{
+                  display: 'flex',
+                  alignItems: 'baseline',
+                  justifyContent: 'space-between',
+                  padding: '16px 0',
+                  borderBottom: '1px solid #191d24',
+                  color: pathname === "/construction-estimation" ? '#8fedef' : '#e8e9ea',
+                  fontSize: '20px',
+                  fontWeight: '500',
+                  textDecoration: 'none'
+                }}
+              >
+                <span>Construction Estimation</span>
+                <span style={{ fontFamily: 'monospace', fontSize: '11px', color: '#8fedef' }}>05</span>
+              </Link>
+              
+              <Link
+                href="/about"
+                onClick={() => setMobileOpen(false)}
+                style={{
+                  display: 'flex',
+                  alignItems: 'baseline',
+                  justifyContent: 'space-between',
+                  padding: '16px 0',
+                  borderBottom: '1px solid #191d24',
+                  color: pathname === "/about" ? '#8fedef' : '#e8e9ea',
+                  fontSize: '20px',
+                  fontWeight: '500',
+                  textDecoration: 'none'
+                }}
+              >
+                <span>About</span>
+                <span style={{ fontFamily: 'monospace', fontSize: '11px', color: '#8fedef' }}>06</span>
+              </Link>
+              
+              <Link
+                href="/contact"
+                onClick={() => setMobileOpen(false)}
+                style={{
+                  display: 'flex',
+                  alignItems: 'baseline',
+                  justifyContent: 'space-between',
+                  padding: '16px 0',
+                  borderBottom: '1px solid #191d24',
+                  color: pathname === "/contact" ? '#8fedef' : '#e8e9ea',
+                  fontSize: '20px',
+                  fontWeight: '500',
+                  textDecoration: 'none'
+                }}
+              >
+                <span>Contact</span>
+                <span style={{ fontFamily: 'monospace', fontSize: '11px', color: '#8fedef' }}>07</span>
+              </Link>
+            </nav>
 
-                <div className="mt-9 space-y-3 border-t border-line pt-7 font-mono text-[0.78rem]">
-                  <a href={`mailto:${contact.email}`} className="block text-silver">
-                    {contact.email}
-                  </a>
-                  <a href={`tel:${contact.phoneHref}`} className="block text-silver">
-                    {contact.phone}
-                  </a>
-                </div>
-
-                <ButtonLink href="/estimation" size="lg" withArrow className="mt-7 w-full">
-                  Get an estimate
-                </ButtonLink>
-              </motion.div>
+            {/* Services List */}
+            <div style={{ marginBottom: '32px' }}>
+              <p style={{ 
+                fontFamily: 'monospace', 
+                fontSize: '11px', 
+                textTransform: 'uppercase', 
+                letterSpacing: '0.1em',
+                color: '#8fedef',
+                marginBottom: '16px'
+              }}>
+                Services
+              </p>
+              <div style={{ display: 'grid', gap: '8px' }}>
+                {services.map((service) => (
+                  <Link
+                    key={service.slug}
+                    href={`/services/${service.slug}`}
+                    onClick={() => setMobileOpen(false)}
+                    style={{
+                      display: 'block',
+                      padding: '12px',
+                      backgroundColor: '#0b0d11',
+                      color: '#b8b9bc',
+                      fontSize: '15px',
+                      borderRadius: '6px',
+                      textDecoration: 'none',
+                      border: '1px solid transparent',
+                      transition: 'all 0.2s'
+                    }}
+                  >
+                    <span style={{ fontFamily: 'monospace', fontSize: '11px', color: '#8fedef', marginRight: '8px' }}>
+                      {service.index}
+                    </span>
+                    {service.title}
+                  </Link>
+                ))}
+              </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+            {/* Contact Info */}
+            <div style={{ 
+              paddingTop: '24px',
+              borderTop: '1px solid #191d24',
+              marginBottom: '24px'
+            }}>
+              <a 
+                href={`mailto:${contact.email}`}
+                style={{ 
+                  display: 'block', 
+                  fontFamily: 'monospace',
+                  fontSize: '14px',
+                  color: '#e8e9ea',
+                  marginBottom: '12px',
+                  textDecoration: 'none'
+                }}
+              >
+                {contact.email}
+              </a>
+              <a 
+                href={`tel:${contact.phoneHref}`}
+                style={{ 
+                  display: 'block', 
+                  fontFamily: 'monospace',
+                  fontSize: '14px',
+                  color: '#e8e9ea',
+                  textDecoration: 'none'
+                }}
+              >
+                {contact.phone}
+              </a>
+            </div>
+
+            {/* CTA Button */}
+            <Link
+              href="/project-brief"
+              onClick={() => setMobileOpen(false)}
+              style={{
+                display: 'block',
+                width: '100%',
+                padding: '14px',
+                backgroundColor: '#8fedef',
+                color: '#07080a',
+                fontSize: '15px',
+                fontWeight: '600',
+                textAlign: 'center',
+                borderRadius: '8px',
+                textDecoration: 'none'
+              }}
+            >
+              Get an estimate →
+            </Link>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

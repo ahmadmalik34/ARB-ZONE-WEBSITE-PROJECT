@@ -6,35 +6,35 @@ import { IconCheck, IconClock } from "@/components/ui/icons";
 import { PageHero } from "@/components/ui/page-hero";
 import { Section, SectionHeading } from "@/components/ui/section";
 import {
-  estimateFaqs,
-  estimateInputs,
-  estimateMethod,
-  estimateSteps,
-  estimateTiers,
-} from "@/content/estimation";
+  briefFaqs,
+  briefInputs,
+  briefMethod,
+  briefSteps,
+  briefTiers,
+} from "@/content/project-brief";
 import { contact, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Project Estimation Services",
+  title: "Project Brief Services",
   description:
-    "Free ballpark ranges, fixed-fee detailed estimates accurate to ±15%, and full technical proposals for software projects. Send a brief and get a cost range within one business day.",
-  alternates: { canonical: "/project-estimation" },
+    "Free ballpark ranges, fixed-fee detailed estimates accurate to ±15%, and full technical proposals for software projects. Submit a brief and get a cost range within one business day.",
+  alternates: { canonical: "/project-brief" },
 };
 
-export default function EstimationPage() {
+export default function ProjectBriefPage() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "Project estimation services",
+    name: "Project brief services",
     description:
       "Cost and duration estimates for software projects, from a free ballpark range to a full technical proposal.",
-    url: `${site.url}/project-estimation`,
+    url: `${site.url}/project-brief`,
     provider: { "@type": "Organization", name: site.name, url: site.url },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "Estimation tiers",
-      itemListElement: estimateTiers.map((tier) => ({
+      name: "Brief tiers",
+      itemListElement: briefTiers.map((tier) => ({
         "@type": "Offer",
         name: tier.name,
         description: tier.summary,
@@ -51,10 +51,10 @@ export default function EstimationPage() {
 
       <PageHero
         index="00"
-        eyebrow="Estimation services"
+        eyebrow="Brief services"
         title="Know what it costs *before* you commit."
         lead="Most software quotes are a single confident number with nothing behind it. Ours arrive with the breakdown, the assumptions, the risks priced separately and a stated accuracy band — so you can tell an estimate from a guess."
-        crumbs={[{ label: "Home", href: "/" }, { label: "Estimation" }]}
+        crumbs={[{ label: "Home", href: "/" }, { label: "Project Brief" }]}
         meta={[
           { label: "Ballpark", value: "Free · 1–2 days" },
           { label: "Detailed estimate", value: "±15% accuracy" },
@@ -74,7 +74,7 @@ export default function EstimationPage() {
           />
 
           <RevealGroup className="mt-16 grid gap-px overflow-hidden rounded-lg bg-line lg:grid-cols-3" stagger={0.1}>
-            {estimateTiers.map((tier) => (
+            {briefTiers.map((tier) => (
               <RevealItem key={tier.name} className="group relative bg-ink" y={20}>
                 {/* The recommended tier gets a cyan top edge rather than a badge. */}
                 {tier.featured && (
@@ -148,7 +148,7 @@ export default function EstimationPage() {
               className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-5 lg:gap-x-5"
               stagger={0.1}
             >
-              {estimateSteps.map((step) => (
+              {briefSteps.map((step) => (
                 <RevealItem key={step.index} y={16}>
                   <div className="group">
                     <span className="relative z-10 block h-3.5 w-3.5 rounded-full border border-cyan-3 bg-ink p-[3px] transition-colors duration-400 group-hover:border-cyan">
@@ -183,7 +183,7 @@ export default function EstimationPage() {
             />
 
             <RevealGroup className="mt-12 border-t border-line" stagger={0.07}>
-              {estimateMethod.map((item, i) => (
+              {briefMethod.map((item, i) => (
                 <RevealItem key={item.title} y={14}>
                   <div className="group grid grid-cols-[3rem_1fr] gap-x-4 border-b border-line py-7 transition-colors duration-400 hover:border-cyan/30 sm:gap-x-6">
                     <span className="font-mono text-[0.7rem] text-faint transition-colors duration-300 group-hover:text-amber">
@@ -212,7 +212,7 @@ export default function EstimationPage() {
               </p>
 
               <ul className="mt-7 space-y-4 border-t border-line pt-6">
-                {estimateInputs.map((item, i) => (
+                {briefInputs.map((item, i) => (
                   <li key={item} className="flex items-start gap-4">
                     <span className="mt-[0.1rem] font-mono text-[0.66rem] text-cyan-3">
                       {String(i + 1).padStart(2, "0")}
@@ -251,9 +251,9 @@ export default function EstimationPage() {
       </Section>
 
       <FaqSection
-        items={estimateFaqs}
+        items={briefFaqs}
         index="05"
-        title="Estimation, *answered*."
+        title="Project briefs, *answered*."
         lead="The questions that come up before anyone signs anything."
       />
     </>

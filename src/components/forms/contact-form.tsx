@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { FormError, FormSection, FormSuccess, Honeypot, SubmitRow } from "./form-shell";
 import { CheckTile, Field, Select, TextArea, TextInput } from "@/components/ui/field";
-import { contactPreferences } from "@/content/estimation";
+import { contactPreferences } from "@/content/project-brief";
 import { services } from "@/content/services";
 import { contact } from "@/lib/site";
 
@@ -90,11 +90,11 @@ export function ContactForm() {
   }
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="relative flex flex-col gap-12">
+    <form ref={formRef} onSubmit={onSubmit} noValidate className="relative mx-auto flex max-w-3xl flex-col gap-5">
       <Honeypot />
 
-      <FormSection index="01" title="Your details" hint="A real person reads this — usually an engineer.">
-        <div className="grid gap-6 sm:grid-cols-2">
+      <FormSection index="01" title="Your details" hint="A real person reads this.">
+        <div className="grid gap-2.5 sm:grid-cols-2">
           <Field label="Your name" htmlFor="c-name" required error={errors.name}>
             <TextInput
               id="c-name"
@@ -136,9 +136,9 @@ export function ContactForm() {
       <FormSection
         index="02"
         title="What it is about"
-        hint="Pick the closest topic so it lands with the right person first time."
+        hint="Pick the closest topic."
       >
-        <div className="grid gap-6 sm:grid-cols-2">
+        <div className="grid gap-2.5 sm:grid-cols-2">
           <Field label="Topic" htmlFor="c-topic" required error={errors.topic}>
             <Select
               id="c-topic"
@@ -155,7 +155,7 @@ export function ContactForm() {
             </Select>
           </Field>
 
-          <Field label="Preferred reply method" htmlFor="c-pref">
+          <Field label="Preferred reply" htmlFor="c-pref">
             <Select id="c-pref" name="contactPreference" defaultValue="Email">
               {contactPreferences.map((option) => (
                 <option key={option} value={option}>
@@ -166,8 +166,8 @@ export function ContactForm() {
           </Field>
         </div>
 
-        <Field label="Services of interest" hint="Optional — helps us bring the right person to the call.">
-          <div className="grid gap-2.5 sm:grid-cols-2">
+        <Field label="Services of interest" hint="Optional">
+          <div className="grid gap-2 sm:grid-cols-2">
             {services.map((service) => (
               <CheckTile
                 key={service.slug}
@@ -183,10 +183,10 @@ export function ContactForm() {
           <TextArea
             id="c-message"
             name="message"
-            rows={7}
+            rows={5}
             required
             aria-invalid={Boolean(errors.message)}
-            placeholder="Tell us what you are trying to solve, and any deadline that matters."
+            placeholder="Tell us what you are trying to solve."
           />
         </Field>
 
@@ -194,7 +194,7 @@ export function ContactForm() {
           name="consent"
           value="on"
           label="You may contact me about this enquiry"
-          meta="Required. No marketing, no list, no third parties."
+          meta="Required. No marketing, no list."
         />
         {errors.consent && <p className="font-mono text-[0.7rem] text-amber">{errors.consent}</p>}
       </FormSection>

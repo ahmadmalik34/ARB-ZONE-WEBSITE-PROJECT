@@ -21,18 +21,18 @@ export function FormSection({
   className?: string;
 }) {
   return (
-    <fieldset className={cn("border-t border-line pt-9", className)}>
+    <fieldset className={cn("border-t border-line pt-6", className)}>
       <legend className="sr-only">{title}</legend>
-      <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-4">
-          <div className="flex items-baseline gap-3.5">
-            <span className="font-mono text-[0.7rem] tracking-widest text-amber">{index}</span>
-            <span className="h-px w-6 bg-line-2" />
+      <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-2">
+          <div className="flex items-baseline gap-3">
+            <span className="font-mono text-[0.68rem] tracking-widest text-amber">{index}</span>
+            <span className="h-px flex-1 bg-line-2 max-w-[3rem]" />
           </div>
-          <h3 className="mt-4 text-[1.15rem] font-medium tracking-tight text-fg">{title}</h3>
-          {hint && <p className="mt-3 max-w-xs text-[0.82rem] leading-relaxed text-faint">{hint}</p>}
+          <h3 className="text-[1.05rem] font-medium tracking-tight text-fg">{title}</h3>
+          {hint && <p className="max-w-2xl text-[0.78rem] leading-relaxed text-faint">{hint}</p>}
         </div>
-        <div className="grid gap-6 lg:col-span-8">{children}</div>
+        <div className="grid gap-4">{children}</div>
       </div>
     </fieldset>
   );
@@ -77,11 +77,11 @@ export function SubmitRow({
   note: ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-6 border-t border-line pt-9 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col items-center gap-3 border-t border-line pt-6 text-center">
       <button
         type="submit"
         disabled={pending}
-        className="group/btn inline-flex h-13 items-center justify-center gap-2.5 rounded-md bg-cyan px-8 text-[0.95rem] font-medium text-ink transition-all duration-300 hover:bg-white hover:shadow-[0_0_28px_-6px_rgba(143,237,239,0.55)] disabled:pointer-events-none disabled:opacity-50"
+        className="group/btn inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-md bg-cyan px-7 text-[0.9rem] font-medium text-ink transition-all duration-300 hover:bg-white hover:shadow-[0_0_28px_-6px_rgba(143,237,239,0.55)] disabled:pointer-events-none disabled:opacity-50 sm:w-auto sm:min-w-[240px]"
       >
         {pending ? (
           <>
@@ -96,7 +96,7 @@ export function SubmitRow({
         )}
       </button>
 
-      <p className="max-w-sm text-[0.78rem] leading-relaxed text-faint">{note}</p>
+      <p className="max-w-lg text-[0.75rem] leading-relaxed text-faint">{note}</p>
     </div>
   );
 }

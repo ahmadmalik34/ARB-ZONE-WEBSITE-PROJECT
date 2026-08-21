@@ -27,7 +27,7 @@ export type Attachment = {
 };
 
 export type Submission = {
-  kind: "estimate" | "contact";
+  kind: "brief" | "contact" | "construction-estimation";
   subject: string;
   fields: { label: string; value: string }[];
   attachments: Attachment[];

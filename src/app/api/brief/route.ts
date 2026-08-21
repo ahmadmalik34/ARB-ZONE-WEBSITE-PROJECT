@@ -12,7 +12,7 @@ export async function POST(request: Request) {
   const ip = clientAddress(request);
 
   // Flood ceiling. Generous, so a few validation retries never lock anyone out.
-  const flood = checkRateLimit(`estimate:req:${ip}`, FORM_LIMITS.requests);
+  const flood = checkRateLimit(`brief:req:${ip}`, FORM_LIMITS.requests);
   if (!flood.allowed) {
     return jsonResponse(
       { ok: false, message: `Too many requests. Try again shortly, or email ${contact.email}.` },
@@ -36,7 +36,7 @@ export async function POST(request: Request) {
     // The honeypot is invisible, so a human should never be able to fail it.
     // Say something a person can act on without telling a bot what tripped it.
     if (errors.botField) {
-      console.warn(`[estimate] Honeypot tripped from ${ip}`);
+      console.warn(`[brief] Honeypot tripped from ${ip}`);
       return jsonResponse(
         {
           ok: false,
@@ -55,7 +55,7 @@ export async function POST(request: Request) {
   const brief = parsed.data;
 
   // Only a valid, deliverable brief spends from the tight budget.
-  const send = checkRateLimit(`estimate:send:${ip}`, FORM_LIMITS.deliveries);
+  const send = checkRateLimit(`brief:send:${ip}`, FORM_LIMITS.deliveries);
   if (!send.allowed) {
     return jsonResponse(
       {
@@ -67,10 +67,10 @@ export async function POST(request: Request) {
     );
   }
 
-  const ticket = reference("EST");
+  const ticket = reference("BRF");
 
   const result = await deliverSubmission({
-    kind: "estimate",
+    kind: "brief",
     subject: `${brief.company} — ${brief.projectName ?? "project brief"} (${brief.budget})`,
     fields: presentFields([
       ["Reference", ticket],

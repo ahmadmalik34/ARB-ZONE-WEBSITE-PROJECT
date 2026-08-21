@@ -21,7 +21,7 @@ const routes = [
     index: "01",
     title: "You have a project to scope",
     body: "Use the project brief instead — the extra fields mean we can come back with a cost range rather than a request for more information.",
-    href: "/estimation-main",
+    href: "/construction-estimation",
     action: "Send a project brief",
   },
   {

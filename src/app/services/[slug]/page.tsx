@@ -190,7 +190,7 @@ export default async function ServicePage({ params }: Params) {
                   plus the assumptions behind it.
                 </p>
                 <Link
-                  href="/estimation-main"
+                  href="/construction-estimation"
                   className="group mt-6 inline-flex items-center gap-2.5 font-mono text-[0.72rem] tracking-[0.16em] uppercase text-cyan"
                 >
                   Get an estimate

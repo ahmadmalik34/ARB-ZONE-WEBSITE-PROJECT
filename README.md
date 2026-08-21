@@ -30,7 +30,7 @@ Two things must be configured or the site is not finished:
 
 1. **Set `NEXT_PUBLIC_SITE_URL`** to the real origin. It drives canonical URLs,
    Open Graph tags, `sitemap.xml` and `robots.txt`.
-2. **Configure form delivery.** Without it, `/api/contact` and `/api/estimate`
+2. **Configure form delivery.** Without it, `/api/contact` and `/api/brief`
    return a 503 and tell the visitor to email instead — deliberately, because a
    form that shows a success screen for a message that went nowhere is worse
    than one that admits failure.
@@ -58,7 +58,7 @@ SUBMISSIONS_TO="hello@arb-zone.com"       # comma-separate for several recipient
 If both are set, Web3Forms wins. The key is read server-side only and never
 reaches the browser.
 
-> **Attachments on Web3Forms are a paid feature.** The estimation form is built
+> **Attachments on Web3Forms are a paid feature.** The project brief form is built
 > around people attaching RFPs and specs. On the free plan the enquiry still
 > arrives — `notify.ts` retries without the files rather than lose it — and the
 > visitor is shown an amber notice asking them to email the files, quoting their
@@ -133,15 +133,16 @@ src/lib/                       Site data, validation, uploads, delivery, limits
 | Route              | Notes                                         |
 | ------------------ | --------------------------------------------- |
 | `/`                | Home                                          |
-| `/services`        | All seven disciplines                         |
-| `/services/[slug]` | One page per discipline, statically generated |
+| `/services`        | All services, including construction estimation |
+| `/services/[slug]` | One page per service, statically generated |
 | `/process`         | Six delivery phases                           |
-| `/estimation`      | Estimation service + the project brief form   |
+| `/project-brief`   | Project brief service + the form   |
+| `/construction-estimation` | Construction estimation service |
 | `/contact`         | Contact details + message form                |
 | `/about`           | The studio                                    |
 | `/legal/privacy`   | Privacy policy                                |
 | `/legal/terms`     | Terms, including responsible disclosure       |
-| `/api/estimate`    | `POST` multipart — project brief              |
+| `/api/brief`       | `POST` multipart — project brief              |
 | `/api/contact`     | `POST` multipart — general enquiry            |
 
 ---
@@ -156,7 +157,7 @@ need touching for ordinary edits.
   page, its card, its footer link, its nav entry, its sitemap row and its option
   in both forms. Set `index` and pick an `icon` from `src/components/ui/icons.tsx`.
 - **Process, principles, engagement models, industries, FAQs** — `src/content/company.ts`
-- **Estimation tiers, method, form option lists** — `src/content/estimation.ts`
+- **Project brief tiers, method, form option lists** — `src/content/project-brief.ts`
 
 ### Accenting a headline
 
@@ -224,7 +225,7 @@ pauses when the tab is hidden and caps device pixel ratio at 2.
 
 ## Forms
 
-There are **two**: the project brief (`/estimation` → `/api/estimate`) and the
+There are **two**: the project brief (`/project-brief` → `/api/brief`) and the
 contact message (`/contact` → `/api/contact`).
 
 Both post `multipart/form-data` to a route handler, which:
@@ -237,7 +238,7 @@ Both post `multipart/form-data` to a route handler, which:
 4. Spends from a tight delivery budget (5 / 15 min) **only** once a submission
    has validated, so mistyping your email never locks you out.
 5. Delivers via Web3Forms or Resend, or to disk in development.
-6. Returns a quotable reference (`ARB-EST-…` / `ARB-MSG-…`) on success.
+6. Returns a quotable reference (`ARB-BRF-…` / `ARB-MSG-…`) on success.
 
 Delivery is isolated behind `deliverSubmission()` in `src/lib/notify.ts` — the
 single seam every submission passes through. Adding or swapping a provider means

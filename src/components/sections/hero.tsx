@@ -83,7 +83,7 @@ export function Hero() {
 
             <Reveal delay={0.85} className="mt-11 flex flex-wrap items-center gap-4">
               <Magnetic strength={5}>
-                <ButtonLink href="/estimation" size="lg" withArrow>
+                <ButtonLink href="/project-brief" size="lg" withArrow>
                   Get a free estimate
                 </ButtonLink>
               </Magnetic>

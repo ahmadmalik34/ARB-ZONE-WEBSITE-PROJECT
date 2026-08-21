@@ -10,7 +10,7 @@ export function CtaBand({
   eyebrow = "Next step",
   title = "Tell us what you're building. We'll tell you *what it takes*.",
   lead = "Two lines is enough to start. You'll get a cost range, the assumptions behind it, and a straight answer on whether we're the right team for it.",
-  primary = { href: "/estimation", label: "Get a free estimate" },
+  primary = { href: "/project-brief", label: "Submit project brief" },
   secondary = { href: "/contact", label: "Talk to an engineer" },
 }: {
   eyebrow?: string;

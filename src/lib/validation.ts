@@ -80,8 +80,47 @@ export const contactSchema = z.object({
   botField: honeypot,
 });
 
+export const constructionEstimationSchema = z.object({
+  // 01 — contact info
+  name: requiredText(120, "Your name"),
+  email: z.email({ error: "Enter a valid email address" }).max(180),
+  company: optionalText(160),
+  phone: optionalText(60),
+
+  // 02 — service type and trades
+  serviceType: z.enum(["general-contract", "our-trades"], {
+    error: "Select a service type",
+  }),
+  trades: z.preprocess(
+    (value) => {
+      if (typeof value === "string") {
+        try {
+          return JSON.parse(value);
+        } catch {
+          return [];
+        }
+      }
+      return value;
+    },
+    z.array(z.string()).min(1, "Select at least one trade"),
+  ),
+
+  // 03 — project details
+  projectType: requiredText(80, "Project type"),
+  sqft: optionalText(20),
+  location: optionalText(120),
+  description: optionalText(2000),
+  timeline: optionalText(500),
+
+  // 04 — additional info
+  notes: optionalText(2000),
+
+  botField: honeypot,
+});
+
 export type EstimatePayload = z.infer<typeof estimateSchema>;
 export type ContactPayload = z.infer<typeof contactSchema>;
+export type ConstructionEstimationPayload = z.infer<typeof constructionEstimationSchema>;
 
 /** FormData → plain object, collapsing repeated keys into arrays. */
 export function formDataToObject(formData: FormData, arrayKeys: string[]) {

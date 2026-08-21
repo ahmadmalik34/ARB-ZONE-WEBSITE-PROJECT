@@ -401,6 +401,58 @@ export const services: Service[] = [
       "Looker Studio",
     ],
   },
+  {
+    slug: "construction-estimation",
+    index: "08",
+    title: "Construction Estimation",
+    short: "Construction Estimation",
+    tagline: "Accurate material and labour estimates for every project phase.",
+    icon: "cube",
+    excerpt:
+      "Detailed construction cost estimation for residential, commercial, and industrial projects — material takeoffs, labour, and contingency planning.",
+    summary: [
+      "Construction cost overruns start with underestimated scope. Every missing line item, every assumed quantity, every optimistic labour hour compounds into budget pressure by mid-build.",
+      "We break down your plans into a complete bill of quantities, price it against current market rates, factor in waste and regional labour costs, and present the number with every assumption itemised. The estimate is detailed enough to bid with, negotiate with, or schedule against.",
+    ],
+    signals: [
+      "Previous projects consistently ran over budget",
+      "You need a detailed estimate for financing or tendering",
+      "Plans are ready but the numbers aren't adding up",
+    ],
+    pillars: [
+      {
+        title: "Complete material takeoff",
+        body: "Quantities measured from architectural, structural, and MEP drawings. Every fixture, fitting, lineal metre and cubic metre counted, with waste factors per material type.",
+      },
+      {
+        title: "Current market pricing",
+        body: "Material costs sourced from suppliers in your region, updated for the month you are building in. Labour rates reflect local market conditions, union vs. non-union, and prevailing wages where they apply.",
+      },
+      {
+        title: "Risk and contingency separated",
+        body: "Base cost, escalation, and contingency are separate line items. You see what is known, what could shift, and what buffer covers the unknowns — including soil conditions, permit delays, and design changes.",
+      },
+    ],
+    deliverables: [
+      "Complete bill of quantities from drawings",
+      "Material and labour cost breakdown by trade",
+      "Equipment, site preparation and temporary works",
+      "Permit, inspection and testing fees",
+      "Contingency and escalation allowances",
+      "Value engineering recommendations",
+      "Cost comparison across build methods or phasing options",
+    ],
+    stack: [
+      "Bluebeam Revu",
+      "PlanSwift",
+      "AutoCAD",
+      "Revit",
+      "Excel",
+      "RSMeans",
+      "Local supplier databases",
+      "Regional labour indices",
+    ],
+  },
 ];
 
 export const serviceSlugs = services.map((s) => s.slug);

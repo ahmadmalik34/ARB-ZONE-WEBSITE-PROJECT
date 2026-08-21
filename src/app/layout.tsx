@@ -5,6 +5,7 @@ import { ScrollProgress } from "@/components/fx/scroll-progress";
 import { Veil } from "@/components/fx/veil";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { WhatsAppButton } from "@/components/ui/whatsapp-button";
 import { addressLines, contact, site } from "@/lib/site";
 import "./globals.css";
 
@@ -141,6 +142,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 
         <ScrollProgress />
         <SiteHeader />
+        
+        {/* Global WhatsApp button */}
+        <WhatsAppButton />
 
         {/* Layer 10 — everything readable. */}
         <main id="main" className="relative z-10">

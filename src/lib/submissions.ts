@@ -10,8 +10,8 @@ export function jsonResponse(body: unknown, status = 200, headers: HeadersInit =
   });
 }
 
-/** Short human-quotable reference, e.g. ARB-EST-K3F9Q2. */
-export function reference(prefix: "EST" | "MSG") {
+/** Short human-quotable reference, e.g. ARB-BRF-K3F9Q2, ARB-MSG-K3F9Q2, or ARB-EST-K3F9Q2. */
+export function reference(prefix: "BRF" | "MSG" | "EST") {
   const token = randomUUID().replace(/-/g, "").slice(0, 6).toUpperCase();
   return `ARB-${prefix}-${token}`;
 }
